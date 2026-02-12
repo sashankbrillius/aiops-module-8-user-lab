@@ -1,0 +1,163 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Industry Requests (L38)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "sum(m8_industry_requests_total) or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }, { "color": "green", "value": 5 }] } }, "overrides": [] }
+    },
+    {
+      "id": 2,
+      "title": "Trading Latency μs (L38)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_trading_latency_us or vector(450)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 2000, "unit": "µs", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 800 }, { "color": "red", "value": 1000 }] } }, "overrides": [] }
+    },
+    {
+      "id": 3,
+      "title": "Fraud Detection Accuracy (L38)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_fraud_detection_accuracy or vector(0.994)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0.95, "max": 1.0, "unit": "percentunit", "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 0.98 }, { "color": "green", "value": 0.99 }] } }, "overrides": [] }
+    },
+    {
+      "id": 4,
+      "title": "E-commerce Conversion (L38)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_ecommerce_conversion_rate or vector(0.042)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 0.10, "unit": "percentunit", "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 0.03 }, { "color": "green", "value": 0.04 }] } }, "overrides": [] }
+    },
+    {
+      "id": 5,
+      "title": "Vendor Evaluations (L39)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "sum(m8_vendor_evaluations_total) or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }, { "color": "green", "value": 3 }] } }, "overrides": [] }
+    },
+    {
+      "id": 6,
+      "title": "Vendor TCO $M (L39)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_vendor_tco_estimate or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 1 }, { "color": "red", "value": 3 }] } }, "overrides": [] }
+    },
+    {
+      "id": 7,
+      "title": "Lock-in Risk Score (L39)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_lockin_risk_score or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 100, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 40 }, { "color": "red", "value": 70 }] } }, "overrides": [] }
+    },
+    {
+      "id": 8,
+      "title": "Vendor Score (L39)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_vendor_score or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 100, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 50 }, { "color": "green", "value": 75 }] } }, "overrides": [] }
+    },
+    {
+      "id": 9,
+      "title": "ROI % (L40)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 10 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_roi_percent or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 100 }, { "color": "green", "value": 300 }] } }, "overrides": [] }
+    },
+    {
+      "id": 10,
+      "title": "NPV $M (L40)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 10 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_npv_millions or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short", "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 5 }, { "color": "green", "value": 15 }] } }, "overrides": [] }
+    },
+    {
+      "id": 11,
+      "title": "Incidents Prevented (L40)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 10 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_incidents_prevented or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }, { "color": "green", "value": 50 }] } }, "overrides": [] }
+    },
+    {
+      "id": 12,
+      "title": "Revenue Protected $M (L40)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 10 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_revenue_protected_millions or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short", "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }, { "color": "green", "value": 2 }] } }, "overrides": [] }
+    },
+    {
+      "id": 13,
+      "title": "Quantum Speedup Factor (L41)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 15 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_quantum_speedup_factor or vector(1)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "x", "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }, { "color": "green", "value": 100 }] } }, "overrides": [] }
+    },
+    {
+      "id": 14,
+      "title": "Neuromorphic Efficiency (L41)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 15 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_neuromorphic_efficiency or vector(1)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "x", "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }, { "color": "green", "value": 100 }] } }, "overrides": [] }
+    },
+    {
+      "id": 15,
+      "title": "Agentic Resolution Rate (L41)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 15 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_agentic_resolution_rate or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 1, "unit": "percentunit", "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 0.5 }, { "color": "green", "value": 0.8 }] } }, "overrides": [] }
+    },
+    {
+      "id": 16,
+      "title": "Tech Maturity Score (L41)",
+      "type": "gauge",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 15 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "targets": [{ "expr": "m8_tech_maturity_score or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "min": 0, "max": 100, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 40 }, { "color": "green", "value": 70 }] } }, "overrides": [] }
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["module-8", "industry", "capstone"],
+  "templating": { "list": [] },
+  "time": { "from": "now-30m", "to": "now" },
+  "title": "Module 8: Industry Applications & Business Value",
+  "uid": "module-8-industry-capstone",
+  "version": 1
+}
